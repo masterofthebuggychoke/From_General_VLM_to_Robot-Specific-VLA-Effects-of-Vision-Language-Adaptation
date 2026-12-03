@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-03",
+  "source": "Team-supplied physical evaluation summary and hardware clarification, 3 December 2026. Trial IDs, checkpoint mapping and detailed scoring rubric were not supplied.",
+  "inference_hardware": "NVIDIA RTX 5090",
+  "jetson_status": "On-device inference is planned; results coming soon.",
+  "stage_denominator": "All 30 attempts, including for the terminal task-completion rate.",
+  "results": [
+    {
+      "task": "Pick-and-place",
+      "difficulty": "Simple",
+      "model": "Untuned VLM",
+      "trials": 30,
+      "grasps": 24,
+      "completions": 24
+    },
+    {
+      "task": "Pick-and-place",
+      "difficulty": "Simple",
+      "model": "Fine-tuned VLM",
+      "trials": 30,
+      "grasps": 28,
+      "completions": 28
+    },
+    {
+      "task": "Pick-and-place",
+      "difficulty": "Hard",
+      "model": "Untuned VLM",
+      "trials": 30,
+      "grasps": 23,
+      "completions": 23
+    },
+    {
+      "task": "Pick-and-place",
+      "difficulty": "Hard",
+      "model": "Fine-tuned VLM",
+      "trials": 30,
+      "grasps": 26,
+      "completions": 26
+    },
+    {
+      "task": "Stack",
+      "difficulty": "Simple",
+      "model": "Untuned VLM",
+      "trials": 30,
+      "grasps": 14,
+      "completions": 10
+    },
+    {
+      "task": "Stack",
+      "difficulty": "Simple",
+      "model": "Fine-tuned VLM",
+      "trials": 30,
+      "grasps": 19,
+      "completions": 14
+    },
+    {
+      "task": "Stack",
+      "difficulty": "Hard",
+      "model": "Untuned VLM",
+      "trials": 30,
+      "grasps": 12,
+      "completions": null
+    },
+    {
+      "task": "Stack",
+      "difficulty": "Hard",
+      "model": "Fine-tuned VLM",
+      "trials": 30,
+      "grasps": 18,
+      "completions": 11
+    }
+  ],
+  "discrepancy": {
+    "condition": "Stack Hard, untuned VLM, task completion",
+    "as_reported": "5/30 (23.3%)",
+    "status": "Unresolved. 5/30 is 16.7%; 23.3% corresponds to 7/30."
+  },
+  "dataset_source": "outputs/dongda_vla_families_20261127/release_summary.json",
+  "released_demonstrations": {
+    "STACK_SIMPLE": {
+      "repo_id": "DONGDA/STACK_SIMPLE",
+      "episodes": 224,
+      "frames": 83658,
+      "source_repositories": 8,
+      "split_episodes": {
+        "train": 194,
+        "validation": 15,
+        "test": 15
+      },
+      "split_frames": {
+        "train": 72419,
+        "validation": 5403,
+        "test": 5836
+      },
+      "all_action_state_timestamp_hashes_match_training": true,
+      "all_instructions_match_training": true,
+      "all_video_bytes_match_sources": true,
+      "native_loader_three_camera_samples_checked": 32
+    },
+    "STACK_HARD": {
+      "repo_id": "DONGDA/STACK_HARD",
+      "episodes": 295,
+      "frames": 162676,
+      "source_repositories": 14,
+      "split_episodes": {
+        "train": 269,
+        "validation": 13,
+        "test": 13
+      },
+      "split_frames": {
+        "train": 148493,
+        "validation": 7055,
+        "test": 7128
+      },
+      "all_action_state_timestamp_hashes_match_training": true,
+      "all_instructions_match_training": true,
+      "all_video_bytes_match_sources": true,
+      "native_loader_three_camera_samples_checked": 56
+    },
+    "PICK_AND_PLACE_SIMPLE": {
+      "repo_id": "DONGDA/PICK_AND_PLACE_SIMPLE",
+      "episodes": 201,
+      "frames": 84375,
+      "source_repositories": 7,
+      "split_episodes": {
+        "train": 175,
+        "validation": 13,
+        "test": 13
+      },
+      "split_frames": {
+        "train": 73134,
+        "validation": 5481,
+        "test": 5760
+      },
+      "all_action_state_timestamp_hashes_match_training": true,
+      "all_instructions_match_training": true,
+      "all_video_bytes_match_sources": true,
+      "native_loader_three_camera_samples_checked": 28
+    },
+    "PICK_AND_PLACE_HARD": {
+      "repo_id": "DONGDA/PICK_AND_PLACE_HARD",
+      "episodes": 286,
+      "frames": 120151,
+      "source_repositories": 12,
+      "split_episodes": {
+        "train": 262,
+        "validation": 12,
+        "test": 12
+      },
+      "split_frames": {
+        "train": 110789,
+        "validation": 4368,
+        "test": 4994
+      },
+      "all_action_state_timestamp_hashes_match_training": true,
+      "all_instructions_match_training": true,
+      "all_video_bytes_match_sources": true,
+      "native_loader_three_camera_samples_checked": 48
+    }
+  },
+  "clip_manifest_source": "outputs/rollout_comparisons_20261130/episode_sources.csv",
+  "illustrative_videos": [
+    {
+      "video": "02_pick_place_hard.mp4",
+      "model": "ours",
+      "difficulty": "Hard",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_pick_place_finetuned_epoch2_20261129_205921",
+      "episode_index": "1",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "629",
+      "source_end_frame_exclusive": "962",
+      "episode_duration_s": "11.100",
+      "task": "Pick up a red cube and place it in the basket.",
+      "visual_observation": "Red cube deposited in the basket."
+    },
+    {
+      "video": "02_pick_place_hard.mp4",
+      "model": "baseline",
+      "difficulty": "Hard",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_pick_place_expert_only_epoch2_20261129_205555",
+      "episode_index": "0",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "0",
+      "source_end_frame_exclusive": "460",
+      "episode_duration_s": "15.333",
+      "task": "Pick up a red cube and place it in the basket.",
+      "visual_observation": "Red cube stays on the table."
+    },
+    {
+      "video": "03_stacking_simple.mp4",
+      "model": "ours",
+      "difficulty": "Simple",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_stack_finetuned_epoch2_20261129_211140",
+      "episode_index": "2",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "1368",
+      "source_end_frame_exclusive": "2020",
+      "episode_duration_s": "21.733",
+      "task": "place the red cube on top of yellow cube",
+      "visual_observation": "Red cube remains on yellow after release."
+    },
+    {
+      "video": "03_stacking_simple.mp4",
+      "model": "baseline",
+      "difficulty": "Simple",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_stack_expert_only_epoch2_20261129_210751",
+      "episode_index": "1",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "887",
+      "source_end_frame_exclusive": "1776",
+      "episode_duration_s": "29.633",
+      "task": "place the red cube on top of yellow cube",
+      "visual_observation": "Recording ends with the gripper still holding red above yellow."
+    },
+    {
+      "video": "04_stacking_hard.mp4",
+      "model": "ours",
+      "difficulty": "Hard",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_stack_finetuned_epoch2_20261129_211931",
+      "episode_index": "0",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "0",
+      "source_end_frame_exclusive": "669",
+      "episode_duration_s": "22.300",
+      "task": "place the red cube on top of yellow cube",
+      "visual_observation": "Red cube remains on yellow after release."
+    },
+    {
+      "video": "04_stacking_hard.mp4",
+      "model": "baseline",
+      "difficulty": "Hard",
+      "difficulty_source": "User selection notes",
+      "hugging_face_dataset": "https://huggingface.co/datasets/DONGDA/rollout_stack_expert_only_epoch2_20261129_211523",
+      "episode_index": "1",
+      "fps": "30",
+      "cameras": "top, belly, wrist",
+      "source_start_frame": "684",
+      "source_end_frame_exclusive": "1345",
+      "episode_duration_s": "22.033",
+      "task": "place the red cube on top of yellow cube",
+      "visual_observation": "Picks up green. Red and yellow remain separate."
+    }
+  ]
+}

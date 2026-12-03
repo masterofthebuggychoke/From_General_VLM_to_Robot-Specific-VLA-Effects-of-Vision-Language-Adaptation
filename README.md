@@ -2,7 +2,7 @@
 
 **Author:** Handonghyun
 
-An English-language research project on SmolVLA, LIBERO, LIBERO-Pro 2.0, and a physical SO-101 robot. Evidence snapshot: **23 November 2026**.
+An English-language research project on SmolVLA, LIBERO, LIBERO-Pro 2.0, and a physical SO-101 robot. Simulation snapshot: **23 November 2026**. Physical results updated **3 December 2026**.
 
 | Deliverable | Entry point |
 |---|---|
@@ -12,7 +12,7 @@ An English-language research project on SmolVLA, LIBERO, LIBERO-Pro 2.0, and a p
 | Experimental evidence | [Numeric tables, media and source ledgers](site/evidence/) |
 | Editorial record | [Study outline](editorial/OUTLINE.md) and [20 review passes](editorial/REVIEW.md) |
 
-The site includes two videos, a 40-task results explorer, a two-camera attention map, the held-out real-image evaluation, and [Pro 30k trial outcomes](site/evidence/pro-30k-trials.csv). The paper is separately typeset for print and uses source frames from both videos. The project does not depend on an active experiment server.
+The site includes three physical policy comparison films, the earlier demonstration and simulator videos, a 40-task results explorer, a two-camera attention map, the held-out real-image evaluation, and [Pro 30k trial outcomes](site/evidence/pro-30k-trials.csv). The paper is separately typeset for print and uses source frames from both videos. The project does not depend on an active experiment server.
 
 ## Preview the site
 
@@ -43,4 +43,4 @@ The `code/` directory is self-contained and can be published in a separate repos
 
 ## Open measurements
 
-The four physical task conditions are still in collection. The original 75 demonstrations cannot yet be allocated across those targets. A physical rollout was documented, but its checkpoint identity, success criterion and completed trial sheet are pending. The 30k Base policies have 1,936 matched Pro trials in the 17:08 KST snapshot, with three frozen-policy successes and two joint-policy successes. A full 3,390-trial comparison and scored Pro-VQA results are pending. The release includes one fresh Pro mask replay whose object-level alignment exceeded tolerance. These limits remain visible in the study.
+The four released physical datasets contain 1,006 demonstrations. The team reported 240 physical trials with RTX 5090 inference. The untuned Hard Stack completion count conflicts with its submitted percentage; trial-level records and exact checkpoint mapping remain pending. Jetson Nano on-device inference is planned. [December hardware evidence](site/evidence/physical-evaluation-20261203.json) The 30k Base policies have 1,936 matched Pro trials in the 17:08 KST snapshot, with three frozen-policy successes and two joint-policy successes. A full 3,390-trial comparison and scored Pro-VQA results are pending. The release includes one fresh Pro mask replay whose object-level alignment exceeded tolerance. These limits remain visible in the study.
