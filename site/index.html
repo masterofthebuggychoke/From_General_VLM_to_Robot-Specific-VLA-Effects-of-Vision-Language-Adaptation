@@ -17,7 +17,7 @@
 <a href="#method" class="skip">Skip to study</a>
 <header class="mast"><div class="frame">
   <a class="wordmark" href="#top">SmolVLA <i>/</i> Grounding study</a>
-  <nav aria-label="Primary navigation"><a href="#libero">LIBERO</a><a href="#pro">Pro results</a><a href="#robot">Physical robot</a><a href="#resources">Resources</a></nav>
+  <nav aria-label="Primary navigation"><a href="#libero">LIBERO</a><a href="#robot">Physical robot</a><a href="#resources">Resources</a></nav>
 </div></header>
 <main id="top">
 <div class="front frame">
@@ -43,7 +43,7 @@
 
 <div class="study frame">
 <aside class="rail"><div><p>In this study</p><nav aria-label="Study contents">
-  <a href="#method">Experimental design</a><a href="#libero">LIBERO results</a><a href="#rollout">Policy rollouts</a><a href="#robot">Physical SO-101</a><a href="#attention">Inside the model</a><a href="#pro">LIBERO-Pro results</a><a href="#resources">Evidence &amp; code</a>
+  <a href="#method">Experimental design</a><a href="#libero">LIBERO results</a><a href="#rollout">Policy rollouts</a><a href="#robot">Physical SO-101</a><a href="#attention">Inside the model</a><a href="#resources">Evidence &amp; code</a>
 </nav><small>Physical results updated<br>3 December 2026</small></div></aside>
 <article class="body">
 <section id="method">
@@ -122,28 +122,6 @@
   <p>In causal SA, the action query assigns probability to image, language, state and available action keys. For Base, action mass grew from 3.4% at the first query to 45.4% at the last, where more earlier actions are available. Averaged across queries, <b>both SA models assigned more mass to images than to actions.</b> CA excludes action keys, giving them zero mass by construction.</p>
   <p>The table pools three frames (20, 70, 120) of one recorded episode, eight layers of each type, 15 heads, 10 denoising steps and 50 queries. In this input, the higher-scoring frozen Mixed policy also assigned more mass to visual keys. Attention weights alone measure neither the contribution of the value vectors nor the effect of a token on the next action. The architecture ablation in the paper and the reversal under joint tuning remain separate questions.</p>
   <p class="refs"><a href="evidence/attention.csv">Query groups</a><a href="evidence/attention-layers.csv">Layer breakdown</a><a href="evidence/attention-map-input.npz">Figure arrays</a><a href="https://arxiv.org/html/2506.01844v1#S4.T6">Original Table 6 ↗</a></p>
-</section>
-
-<section id="pro">
-  <p class="kicker">Benchmark extension / LIBERO-Pro 2.0</p><h2>Few successful rollouts on the held-out Pro tasks at 30k</h2>
-  <p class="lead">On the same 1,936 recorded trials, frozen Base succeeded 3 times (0.15%) and joint Base succeeded twice (0.10%). Both policies started with the Base VLM and had 30,000 action-training updates.</p>
-  <p>The selected action-training episodes covered 32 base tasks. The official test split uses eight different base tasks, two per suite, across 339 task–variant cases. Our protocol runs ten repeats per case, giving 3,390 planned rollouts per policy. We matched the two logs by suite, base task, variant and repeat. Each recorded success is a binary simulator goal check.</p>
-  <div class="tablewrap"><table id="pro-outcomes"><caption>30k Base checkpoints · successes / recorded rollouts at 17:08 KST, 23 November 2026</caption><thead><tr><th>Pro suite</th><th>Planned per policy</th><th>Frozen VLM</th><th>Joint VLA</th></tr></thead><tbody>
-  <tr><th>Long</th><td>840</td><td>0 / 840</td><td>0 / 840</td></tr>
-  <tr><th>Goal</th><td>850</td><td>0 / 850</td><td>1 / 850</td></tr>
-  <tr><th>Object</th><td>860</td><td>7 / 860</td><td>1 / 246</td></tr>
-  <tr><th>Spatial</th><td>840</td><td>0 / 442</td><td>No recorded trials</td></tr>
-  <tr class="divider"><th>All recorded trials</th><td>3,390</td><td>7 / 2,992</td><td>2 / 1,936</td></tr>
-  </tbody></table></div>
-  <p>Long and Goal had complete coverage for both policies. The shared trials also include 246 Object rollouts and no Spatial rollouts. The frozen policy had progressed further, so its seven successes across all recorded trials use a different mix of cases. On identical trials, the difference was one success. The Pro-VQA checkpoint has no scored evaluation in this snapshot, so the effect of VQA on held-out Pro tasks remains an open question.</p>
-  <p class="refs"><a href="evidence/pro-30k-trials.csv">Per-trial outcomes</a><a href="evidence/pro-30k.json">Matched counts, protocol &amp; cutoff</a></p>
-  <h3>What training data did the policies see?</h3>
-  <p>Sampling roughly half of the episodes within each training condition still produced 15.1 times as many frames as the original LIBERO training set.</p>
-  <div class="tablewrap"><table><caption>Action-training data</caption><thead><tr><th>Dataset</th><th>Episodes</th><th>Frames</th></tr></thead><tbody>
-  <tr><th>LIBERO</th><td>1,693</td><td>273,465</td></tr><tr><th>Pro 2.0 · full corpus</th><td>37,396</td><td>8,227,242</td></tr><tr><th>Pro 2.0 · selected</th><td>18,751</td><td>4,115,692</td></tr></tbody></table></div>
-  <p>We sampled 15,534 images from 7,978 episodes and aligned MuJoCo scene replays with the recorded RGB. Object masks produced 30,597 box and 29,403 relative-position questions. Of the 60,000 questions, 43,939 went to training, 11,478 to validation and 4,583 to test. Split checks found no shared task, episode or exact image. Enlarging the original 128-pixel images adds no spatial detail. A fresh replay of one S13 scene exceeded the historical pixel-error tolerance in one object region; reconstructing the archived QA and reproducing every simulator mask have different requirements.</p>
-  <p>VLM tuning completed 2,748 updates. We used the verified public LeRobot-format subset for action training, checking a 180° camera rotation and conversion from quaternion to axis–angle state. The latest confirmed 90k checkpoints cover frozen Base, frozen Pro VQA, and joint Base.</p>
-  <p class="refs"><a href="evidence/simulation.json">Pro data &amp; checkpoints</a><a href="evidence/simulation-sources.json">Source hashes</a><a href="https://huggingface.co/datasets/phicoltan/libero_pro2/tree/e527a3276cc33258e9979e6c322b703bc8c0ef62">Pinned public dataset ↗</a></p>
 </section>
 
 <section id="resources">
