@@ -42,7 +42,7 @@ figcaption b,.tcaption b { color:var(--teal); }
 .grid2 p, .grid3 p { font-size:9.6pt; }
 .grid2 h3:first-child, .grid3 h3:first-child { margin-top:0; }
 .split-top { margin-top:4mm; }
-.math,.mono,code { font-family:"Liberation Mono",monospace; }
+.math,.mono,code { font-family:"Liberation Mono","Courier New",monospace; }
 code,.mono { font-size:.89em; }
 .measure { color:var(--teal); }
 .call { margin:3.8mm 0; border-left:.75mm solid var(--teal); padding:2.5mm 3.5mm; background:var(--wash); }
